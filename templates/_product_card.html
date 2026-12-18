@@ -1,0 +1,26 @@
+<article class="product-card h-100">
+  <a class="product-image-wrap" href="{{ url_for('products.detail', product_id=product.id) }}">
+    {% if product.image_url %}
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+    {% else %}
+      <img src="{{ url_for('static', filename='img/product-placeholder.svg') }}" alt="" class="product-image placeholder-image">
+    {% endif %}
+    {% if product.stock == 0 %}<span class="product-badge">Sold out</span>{% endif %}
+  </a>
+  <div class="product-card-body">
+    {% if product.category %}<span class="eyebrow">{{ product.category.name }}</span>{% endif %}
+    <h3><a href="{{ url_for('products.detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+    <p class="product-description">{{ product.description|striptags|truncate(92) }}</p>
+    <div class="product-card-bottom">
+      <span class="product-price">₹{{ '%.2f'|format(product.price) }}</span>
+      {% if product.stock > 0 %}
+        <form action="{{ url_for('cart.add', product_id=product.id) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="add-icon" type="submit" aria-label="Add {{ product.name }} to cart">+</button>
+        </form>
+      {% else %}
+        <button class="add-icon disabled" type="button" disabled aria-label="Out of stock">−</button>
+      {% endif %}
+    </div>
+  </div>
+</article>

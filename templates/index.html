@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}ShopEase — thoughtful shopping, made easy{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="hero-kicker"><span class="kicker-line"></span> A LITTLE MORE JOY, EVERY DAY</span>
+      <h1>Find your next<br><span>favourite thing.</span></h1>
+      <p>Everyday essentials and delightful discoveries, all in one happy place.</p>
+      <a class="btn btn-primary btn-lg" href="{{ url_for('products.listing') }}">Explore the shop <span aria-hidden="true">→</span></a>
+      <div class="hero-note"><span class="note-stars">★★★★★</span> Thoughtfully picked for you</div>
+    </div>
+    <div class="hero-art" aria-label="Shopping bags and a potted plant illustration">
+      <div class="hero-sun"></div><div class="hero-circle"></div>
+      <div class="hero-bag bag-one"><span>good<br>things</span></div>
+      <div class="hero-bag bag-two"><span>made for<br>everyday</span></div>
+      <div class="hero-plant"><i></i><i></i><i></i><b></b></div>
+      <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div>
+      <div class="hero-caption">Your everyday, upgraded.</div>
+    </div>
+  </div>
+</section>
+
+<section class="benefit-strip">
+  <div class="container benefit-grid">
+    <div><span class="benefit-icon">✧</span><span><b>Curated with care</b><small>Little details, big difference</small></span></div>
+    <div><span class="benefit-icon">↗</span><span><b>Easy checkout</b><small>Simple, secure ordering</small></span></div>
+    <div><span class="benefit-icon">♡</span><span><b>Here to help</b><small>Friendly support, always</small></span></div>
+  </div>
+</section>
+
+<section class="section-space">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="eyebrow">A GOOD PLACE TO START</span><h2>Shop by category</h2></div>
+      <a class="text-link" href="{{ url_for('products.listing') }}">See everything <span>→</span></a>
+    </div>
+    {% if categories %}
+      <div class="category-pills">
+        {% for category in categories %}
+          <a class="category-pill" href="{{ url_for('products.listing', category=category.slug) }}"><span class="category-dot"></span>{{ category.name }}<span class="pill-arrow">↗</span></a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-note">Our shelves are getting ready. Check back soon.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-space section-tint">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="eyebrow">FRESH FINDS</span><h2>Recently added</h2></div>
+      <a class="text-link" href="{{ url_for('products.listing') }}">View all products <span>→</span></a>
+    </div>
+    {% if products %}
+      <div class="row g-4">{% for product in products %}<div class="col-6 col-lg-3">{% include "_product_card.html" %}</div>{% endfor %}</div>
+    {% else %}
+      <div class="empty-state"><div class="empty-state-icon">✳</div><h3>Your next favourite is on its way.</h3><p>New finds will show up here as soon as they're added.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

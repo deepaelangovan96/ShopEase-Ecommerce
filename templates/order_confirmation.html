@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order placed — ShopEase{% endblock %}
+{% block content %}
+<section class="confirmation-section"><div class="container"><div class="confirmation-card">
+  <div class="confirmation-check">✓</div><span class="eyebrow">THAT'S A WRAP</span><h1>Your order is in!</h1><p>Thanks, {{ order.customer_name.split()[0] }}. We’ll take it from here.</p>
+  <div class="order-number-box"><span>YOUR ORDER ID</span><strong>{{ order.order_number }}</strong><a href="{{ url_for('orders.track', order_number=order.order_number) }}">Track your order →</a></div>
+  <div class="confirmation-meta"><span>Status <b>{{ order.status }}</b></span><span>Total <b>₹{{ '%.2f'|format(order.total) }}</b></span><span>Payment <b>Cash on Delivery</b></span></div>
+  <a class="btn btn-primary mt-4" href="{{ url_for('orders.my_orders') }}">View my orders</a><a class="text-link d-block mt-3" href="{{ url_for('products.listing') }}">Back to the shop</a>
+</div></div></section>
+{% endblock %}

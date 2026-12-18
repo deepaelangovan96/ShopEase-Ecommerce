@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Create your account — ShopEase{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card"><span class="eyebrow">JOIN THE GOOD THINGS</span><h1>Make yourself at home.</h1><p class="auth-subtitle">A few details and you're all set.</p>
+  <form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label" for="name">Your name</label><input class="form-control" id="name" name="name" maxlength="120" autocomplete="name" value="{{ request.form.get('name', '') }}" required></div>
+    <div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" maxlength="255" autocomplete="email" value="{{ request.form.get('email', '') }}" required></div>
+    <div class="mb-3"><label class="form-label" for="phone">Phone number</label><input class="form-control" id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" value="{{ request.form.get('phone', '') }}" required></div>
+    <div class="mb-4"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required><div class="form-text">Use at least 8 characters.</div></div>
+    <button class="btn btn-primary w-100 btn-lg" type="submit">Create account <span aria-hidden="true">→</span></button>
+  </form><p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</div></section>
+{% endblock %}

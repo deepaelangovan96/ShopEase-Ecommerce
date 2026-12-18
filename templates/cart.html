@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Your cart — ShopEase{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div class="container"><span class="eyebrow">YOUR GOOD FINDS</span><h1>Your shopping cart</h1></div></section>
+<section class="section-space pt-4"><div class="container">
+  {% if items %}
+    <div class="row g-5"><div class="col-lg-8">
+      {% for item in items %}
+        <article class="cart-row">
+          <a class="cart-thumb" href="{{ url_for('products.detail', product_id=item.product.id) }}">{% if item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">{% else %}<img src="{{ url_for('static', filename='img/product-placeholder.svg') }}" alt="">{% endif %}</a>
+          <div class="cart-product-info"><span class="eyebrow">{{ item.product.category.name if item.product.category else 'ShopEase find' }}</span><h2><a href="{{ url_for('products.detail', product_id=item.product.id) }}">{{ item.product.name }}</a></h2><span class="text-muted small">₹{{ '%.2f'|format(item.product.price) }} each · {{ item.product.stock }} in stock</span></div>
+          <form action="{{ url_for('cart.update', item_id=item.id) }}" method="post" class="cart-quantity-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="visually-hidden" for="qty-{{ item.id }}">Quantity</label><input id="qty-{{ item.id }}" name="quantity" type="number" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}" required><button class="btn btn-link btn-sm" type="submit">Update</button></form>
+          <div class="cart-line-price">₹{{ '%.2f'|format(item.product.price * item.quantity) }}<form action="{{ url_for('cart.remove', item_id=item.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="remove-link" type="submit">Remove</button></form></div>
+        </article>
+      {% endfor %}
+      <a class="text-link mt-4 d-inline-block" href="{{ url_for('products.listing') }}">← Continue shopping</a>
+    </div><aside class="col-lg-4"><div class="summary-card"><h2>Order summary</h2><div class="summary-line"><span>Subtotal</span><strong>₹{{ '%.2f'|format(subtotal) }}</strong></div><div class="summary-line"><span>Delivery</span><strong class="text-success">Free</strong></div><div class="summary-line summary-total"><span>Total</span><strong>₹{{ '%.2f'|format(subtotal) }}</strong></div><p class="summary-note">Cash on delivery at checkout.</p><a class="btn btn-primary btn-lg w-100" href="{{ url_for('orders.checkout') }}">Continue to checkout <span>→</span></a></div></aside></div>
+  {% else %}<div class="empty-state"><div class="empty-state-icon">♡</div><h3>Your cart is waiting for something good.</h3><p>Take a look around and add a little something.</p><a class="btn btn-primary mt-2" href="{{ url_for('products.listing') }}">Explore the shop</a></div>{% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <span class="eyebrow">SHOP MANAGEMENT</span>
+    <a class="admin-side-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}" href="{{ url_for('admin.dashboard') }}"><span>▦</span> Overview</a>
+    <a class="admin-side-link {% if request.endpoint in ['admin.products', 'admin.edit_product'] %}active{% endif %}" href="{{ url_for('admin.products') }}"><span>◇</span> Products</a>
+    <a class="admin-side-link {% if request.endpoint in ['admin.orders', 'orders.detail'] %}active{% endif %}" href="{{ url_for('admin.orders') }}"><span>↗</span> Orders</a>
+    <a class="admin-side-link {% if request.endpoint == 'admin.customers' %}active{% endif %}" href="{{ url_for('admin.customers') }}"><span>♧</span> Customers</a>
+    <div class="admin-side-bottom"><span class="admin-avatar">{{ current_user.name[:1]|upper }}</span><span><b>{{ current_user.name }}</b><small>Administrator</small></span></div>
+  </aside>
+  <div class="admin-content">{% block admin_content %}{% endblock %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" role="img" aria-labelledby="title">
+  <title id="title">ShopEase product image placeholder</title>
+  <rect width="420" height="340" rx="18" fill="#f3f4ee"/>
+  <circle cx="210" cy="158" r="79" fill="#e4ede3"/>
+  <path d="M176 136h68l9 80h-86z" fill="#4a8068"/>
+  <path d="M190 136c0-17 8-28 20-28s20 11 20 28" fill="none" stroke="#4a8068" stroke-linecap="round" stroke-width="8"/>
+  <path d="M191 158h38" stroke="#dceade" stroke-linecap="round" stroke-width="5"/>
+  <text x="210" y="267" fill="#75847a" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">A little something lovely</text>
+</svg>

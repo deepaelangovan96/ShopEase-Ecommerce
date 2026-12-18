@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Administrator sign in — ShopEase{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <span class="eyebrow">SHOP MANAGEMENT</span>
+    <h1>Administrator sign in.</h1>
+    <p class="auth-subtitle">Sign in with your ShopEase administrator account to manage products and orders.</p>
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label" for="email">Administrator email</label>
+        <input class="form-control" id="email" name="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary w-100 btn-lg" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="admin-setup-note">
+      <strong>First time setting up the store?</strong>
+      <span>Create the first administrator from your project terminal:</span>
+      <code>flask --app app create-admin</code>
+      <small>The command securely prompts for an administrator name, email, phone, and password. Admin accounts cannot be created from the public website.</small>
+    </div>
+    <p class="auth-switch"><a href="{{ url_for('auth.login') }}">← Customer sign in</a></p>
+  </div>
+</section>
+{% endblock %}

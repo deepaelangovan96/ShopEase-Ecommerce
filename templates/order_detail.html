@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }} — ShopEase{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div class="container"><span class="eyebrow">ORDER DETAILS</span><h1>Your order</h1><p class="order-id">{{ order.order_number }}</p></div></section>
+<section class="section-space pt-4"><div class="container"><div class="row g-4"><div class="col-lg-8"><div class="checkout-panel"><h2>Items in your order</h2>{% for item in order.items %}<div class="checkout-item"><span>{{ item.product_name }} <small>× {{ item.quantity }}</small></span><strong>₹{{ '%.2f'|format(item.unit_price * item.quantity) }}</strong></div>{% endfor %}<div class="summary-line summary-total mt-3"><span>Total</span><strong>₹{{ '%.2f'|format(order.total) }}</strong></div></div></div><div class="col-lg-4"><div class="summary-card"><h2>Delivery & status</h2><p><span class="order-status status-{{ order.status|lower }}">{{ order.status }}</span></p><p><b>{{ order.customer_name }}</b><br>{{ order.customer_phone }}<br>{{ order.customer_email }}</p><p class="text-muted mb-0">{{ order.shipping_address }}</p><hr><span class="small text-muted">Cash on Delivery</span></div></div></div><a class="text-link mt-4 d-inline-block" href="{{ url_for('orders.my_orders') }}">← Back to my orders</a></div></section>
+{% endblock %}

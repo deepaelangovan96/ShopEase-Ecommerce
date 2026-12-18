@@ -1,0 +1,14 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Dashboard — ShopEase{% endblock %}
+{% block admin_content %}
+<div class="admin-page-heading"><div><span class="eyebrow">YOUR STORE AT A GLANCE</span><h1>Overview</h1><p>Here’s what’s happening with ShopEase.</p></div><a class="btn btn-primary" href="{{ url_for('admin.products') }}#add-product">Add a product <span>+</span></a></div>
+<div class="stats-grid">
+  <article class="stat-card"><span class="stat-icon stat-lilac">♧</span><span class="stat-label">Customers</span><strong>{{ stats.users }}</strong><small>registered accounts</small></article>
+  <article class="stat-card"><span class="stat-icon stat-peach">◇</span><span class="stat-label">Products</span><strong>{{ stats.products }}</strong><small>in your catalogue</small></article>
+  <article class="stat-card"><span class="stat-icon stat-blue">↗</span><span class="stat-label">Orders</span><strong>{{ stats.orders }}</strong><small>all-time orders</small></article>
+  <article class="stat-card"><span class="stat-icon stat-green">₹</span><span class="stat-label">Revenue</span><strong>₹{{ '%.2f'|format(stats.revenue) }}</strong><small>from delivered orders</small></article>
+</div>
+<div class="admin-section-heading"><div><h2>Recent orders</h2><p>The latest activity from your customers.</p></div><a class="text-link" href="{{ url_for('admin.orders') }}">All orders →</a></div>
+{% if orders %}<div class="table-responsive admin-table-wrap"><table class="table admin-table"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th><th></th></tr></thead><tbody>{% for order in orders %}<tr><td class="order-id">{{ order.order_number[:12] }}…</td><td>{{ order.customer_name }}</td><td>{{ order.created_at.strftime('%b %d, %Y') }}</td><td>₹{{ '%.2f'|format(order.total) }}</td><td><span class="order-status status-{{ order.status|lower }}">{{ order.status }}</span></td><td><a class="table-action" href="{{ url_for('orders.detail', order_number=order.order_number) }}">View →</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="admin-empty">Your recent orders will show up here.</div>{% endif %}
+{% endblock %}

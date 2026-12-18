@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — ShopEase{% endblock %}
+{% block content %}
+<div class="container section-space">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li><li class="breadcrumb-item"><a href="{{ url_for('products.listing') }}">Shop</a></li><li class="breadcrumb-item active">{{ product.name }}</li></ol></nav>
+  <div class="row g-5 product-detail">
+    <div class="col-md-6"><div class="detail-image">{% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<img src="{{ url_for('static', filename='img/product-placeholder.svg') }}" alt="">{% endif %}</div></div>
+    <div class="col-md-6 detail-copy">
+      {% if product.category %}<span class="eyebrow">{{ product.category.name }}</span>{% endif %}
+      <h1>{{ product.name }}</h1><div class="detail-price">₹{{ '%.2f'|format(product.price) }}</div>
+      <p class="detail-description">{{ product.description }}</p>
+      {% if product.stock > 0 %}
+        <p class="stock-note"><span class="stock-dot"></span> In stock — {{ product.stock }} available</p>
+        <form action="{{ url_for('cart.add', product_id=product.id) }}" method="post" class="add-detail-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="visually-hidden" for="quantity">Quantity</label><input id="quantity" class="form-control quantity-input" type="number" name="quantity" min="1" max="{{ product.stock }}" value="1" required>
+          <button class="btn btn-primary btn-lg flex-grow-1" type="submit">Add to cart <span aria-hidden="true">→</span></button>
+        </form>
+      {% else %}<p class="text-danger fw-semibold">Currently out of stock</p>{% endif %}
+      <div class="detail-promise"><span>✓</span> Cash on delivery available <span>✓</span> Easy order tracking</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

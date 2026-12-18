@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Not allowed — ShopEase{% endblock %}
+{% block content %}<div class="empty-state section-space"><div class="empty-state-icon">↗</div><h1>This door isn't yours to open.</h1><p>You don't have permission to view this page.</p><a class="btn btn-primary mt-2" href="{{ url_for('home') }}">Back to the shop</a></div>{% endblock %}

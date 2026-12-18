@@ -1,0 +1,6 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Customers — ShopEase{% endblock %}
+{% block admin_content %}
+<div class="admin-page-heading"><div><span class="eyebrow">YOUR COMMUNITY</span><h1>Customers</h1><p>People who have made ShopEase part of their day.</p></div><span class="count-pill">{{ users|length }} customers</span></div>
+{% if users %}<div class="table-responsive admin-table-wrap"><table class="table admin-table"><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>JOINED</th><th>ORDERS</th></tr></thead><tbody>{% for user in users %}<tr><td><div class="customer-name"><span>{{ user.name[:1]|upper }}</span><b>{{ user.name }}</b></div></td><td>{{ user.email }}</td><td>{{ user.phone }}</td><td>{{ user.created_at.strftime('%b %d, %Y') }}</td><td>{{ user.orders|length }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="admin-empty">No customer accounts yet.</div>{% endif %}
+{% endblock %}

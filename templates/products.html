@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Shop all products — ShopEase{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">THE SHOP</span><h1>Good things, right this way.</h1><p>Browse the collection and find something just for you.</p></div></section>
+<section class="section-space pt-4"><div class="container">
+  <div class="catalog-toolbar">
+    <form class="catalog-search" action="{{ url_for('products.listing') }}" method="get"><input type="search" name="q" value="{{ search }}" placeholder="Search the collection..." aria-label="Search products"><button class="btn btn-dark" type="submit">Search</button></form>
+    <div class="filter-pills"><a class="filter-pill {% if not selected_category %}active{% endif %}" href="{{ url_for('products.listing', q=search) }}">Everything</a>{% for category in categories %}<a class="filter-pill {% if selected_category == category.slug %}active{% endif %}" href="{{ url_for('products.listing', category=category.slug, q=search) }}">{{ category.name }}</a>{% endfor %}</div>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mb-3"><span class="eyebrow">{{ products|length }} PRODUCT{% if products|length != 1 %}S{% endif %}</span>{% if search %}<a class="small text-muted" href="{{ url_for('products.listing') }}">Clear search</a>{% endif %}</div>
+  {% if products %}<div class="row g-4">{% for product in products %}<div class="col-6 col-lg-3">{% include "_product_card.html" %}</div>{% endfor %}</div>
+  {% else %}<div class="empty-state"><div class="empty-state-icon">⌕</div><h3>No products found</h3><p>Try a different search or category. The best things are worth a second look.</p><a class="btn btn-outline-dark mt-2" href="{{ url_for('products.listing') }}">Browse all products</a></div>{% endif %}
+</div></section>
+{% endblock %}

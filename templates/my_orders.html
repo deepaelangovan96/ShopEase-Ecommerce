@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My orders — ShopEase{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div class="container"><span class="eyebrow">YOUR SHOPPING STORY</span><h1>My orders</h1><p>Everything you've ordered, all in one place.</p></div></section>
+<section class="section-space pt-4"><div class="container">
+  {% if orders %}<div class="orders-list">{% for order in orders %}<article class="order-card"><div class="order-card-head"><span class="eyebrow">ORDER PLACED</span><span>{{ order.created_at.strftime('%b %d, %Y') }}</span><span class="order-status status-{{ order.status|lower }}">{{ order.status }}</span></div><div class="order-card-body"><div><span class="small text-muted">Order ID</span><strong class="order-id">{{ order.order_number }}</strong></div><div><span class="small text-muted">Items</span><strong>{{ order.items|length }} item{% if order.items|length != 1 %}s{% endif %}</strong></div><div><span class="small text-muted">Total</span><strong>₹{{ '%.2f'|format(order.total) }}</strong></div><a class="btn btn-outline-dark btn-sm" href="{{ url_for('orders.detail', order_number=order.order_number) }}">Order details →</a></div></article>{% endfor %}</div>
+  {% else %}<div class="empty-state"><div class="empty-state-icon">✳</div><h3>No orders just yet</h3><p>When you find something you love, your orders will be right here.</p><a class="btn btn-primary mt-2" href="{{ url_for('products.listing') }}">Explore the shop</a></div>{% endif %}
+</div></section>
+{% endblock %}
